@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Física — Manual Interactivo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- KaTeX -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="index.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      { left: '$$', right: '$$', display: true },
+      { left: '$',  right: '$',  display: false }
+    ],
+    throwOnError: false
+  });"></script>
+
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="12" rx="10" ry="4"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/>
+          <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+        </svg>
+      </span>
+      Física <small>Manual interactivo</small>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#intro" class="nav-link active">Inicio</a></li>
+      <li><a href="#fundamentos" class="nav-link">Fundamentos</a></li>
+      <li><a href="#decimal" class="nav-link">Sistema decimal</a></li>
+      <li><a href="#si" class="nav-link">Conversiones SI</a></li>
+      <li><a href="#temperatura" class="nav-link">Temperatura</a></li>
+      <li><a href="#quiz" class="nav-link">Práctica</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="intro">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="rule"></span>
+          Capítulo 01 — Fundamentos
+        </div>
+        <h1>Apuntes <em>de Física</em></h1>
+        <p class="hero-lead">
+          Una guía visual para dominar las <strong>unidades de medida</strong>, sus <strong>conversiones</strong> y los <strong>sistemas de temperatura</strong>. Conversores en vivo, ejemplos paso a paso y notación matemática profesional.
+        </p>
+        <div class="hero-actions">
+          <a href="#decimal" class="btn btn-primary">
+            Comenzar lectura
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+          <a href="#quiz" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+            Quiz de práctica
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-illo">
+        <span class="illo-corner tl"></span>
+        <span class="illo-corner tr"></span>
+        <span class="illo-corner bl"></span>
+        <span class="illo-corner br"></span>
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#cdc6b6" stroke-width="0.5" opacity="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="400" fill="url(#grid)"/>
+
+          <!-- Cross hairs -->
+          <line x1="0" y1="200" x2="400" y2="200" stroke="#cdc6b6" stroke-width="0.5" stroke-dasharray="2,4"/>
+          <line x1="200" y1="0" x2="200" y2="400" stroke="#cdc6b6" stroke-width="0.5" stroke-dasharray="2,4"/>
+
+          <!-- Atomic orbits with electrons -->
+          <g transform="translate(200 200)">
+            <ellipse cx="0" cy="0" rx="150" ry="55" fill="none" stroke="#1a1a1a" stroke-width="1" opacity="0.85">
+              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+            </ellipse>
+            <ellipse cx="0" cy="0" rx="150" ry="55" fill="none" stroke="#7a2a2a" stroke-width="1" opacity="0.7" transform="rotate(60)">
+              <animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="18s" repeatCount="indefinite"/>
+            </ellipse>
+            <ellipse cx="0" cy="0" rx="150" ry="55" fill="none" stroke="#1f3a5f" stroke-width="1" opacity="0.7" transform="rotate(-60)">
+              <animateTransform attributeName="transform" type="rotate" from="-60" to="300" dur="22s" repeatCount="indefinite"/>
+            </ellipse>
+
+            <!-- Electrons -->
+            <g>
+              <circle cx="150" cy="0" r="6" fill="#1a1a1a">
+                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+            <g transform="rotate(60)">
+              <circle cx="150" cy="0" r="6" fill="#7a2a2a">
+                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+            <g transform="rotate(-60)">
+              <circle cx="150" cy="0" r="6" fill="#1f3a5f">
+                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+
+            <!-- Nucleus -->
+            <circle cx="0" cy="0" r="22" fill="#f4f1ea" stroke="#1a1a1a" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="10" fill="#1a1a1a"/>
+          </g>
+
+          <!-- Annotations -->
+          <text x="20" y="30" font-family="JetBrains Mono, monospace" font-size="10" fill="#7a766c" letter-spacing="2">FIG. 1.1</text>
+          <text x="20" y="45" font-family="Fraunces, serif" font-size="14" fill="#1a1a1a" font-style="italic">Modelo atómico</text>
+
+          <text x="380" y="385" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#7a766c" letter-spacing="1.5">Z = 1, e⁻ × 3</text>
+        </svg>
+        <div class="illo-caption">FIG. 1.1 — REPRESENTACIÓN ESQUEMÁTICA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FUNDAMENTOS ===== -->
+<section id="fundamentos">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">§ 01 / FUNDAMENTOS</div>
+      <h2 class="section-title">¿Qué estudia la <em>Física</em>?</h2>
+      <p class="section-lead">
+        Es la ciencia que se encarga de estudiar el comportamiento de los fenómenos naturales mediante modelos matemáticos. Sus dos grandes ramas se dividen según la escala de los fenómenos observados.
+      </p>
+    </div>
+
+    <div class="def-grid reveal">
+      <article class="def-item">
+        <div class="def-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+          </svg>
+        </div>
+        <div class="def-label">Rama A</div>
+        <h3 class="def-title">Física Clásica</h3>
+        <p class="def-text">Describe los fenómenos del mundo macroscópico observable a simple vista o con instrumentos convencionales.</p>
+        <ul class="def-list">
+          <li>Mecánica</li>
+          <li>Termología</li>
+          <li>Ondas</li>
+          <li>Óptica</li>
+          <li>Electromagnetismo</li>
+        </ul>
+      </article>
+
+      <article class="def-item">
+        <div class="def-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="11" ry="4"/>
+            <ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(60 12 12)"/>
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="def-label">Rama B</div>
+        <h3 class="def-title">Física Moderna</h3>
+        <p class="def-text">Estudia fenómenos a escala microscópica, donde la mecánica clásica deja de aplicar y aparecen efectos cuánticos y relativistas.</p>
+        <ul class="def-list">
+          <li>Atómica</li>
+          <li>Nuclear</li>
+        </ul>
+      </article>
+
+      <article class="def-item">
+        <div class="def-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h20"/>
+            <path d="M4 8v8M8 6v12M12 4v16M16 6v12M20 8v8"/>
+          </svg>
+        </div>
+        <div class="def-label">Medición</div>
+        <h3 class="def-title">Sistemas de medida</h3>
+        <p class="def-text">Existen dos sistemas principales para cuantificar las magnitudes físicas en distintas regiones del mundo.</p>
+        <ul class="def-list">
+          <li>Métrico decimal — metros, gramos, litros</li>
+          <li>Sistema inglés — yardas, pies, pulgadas</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SISTEMA DECIMAL ===== -->
+<section id="decimal">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">§ 02 / SISTEMA MÉTRICO DECIMAL</div>
+      <h2 class="section-title">Conversión entre <em>prefijos decimales</em></h2>
+      <p class="section-lead">
+        Cada paso entre prefijos representa un factor de $10$. Para ir de una unidad <strong>mayor a una menor</strong> se multiplica; para ir de una <strong>menor a una mayor</strong> se divide.
+      </p>
+    </div>
+
+    <!-- Scale visualization -->
+    <div class="scale-frame reveal">
+      <div class="scale-axis">
+        <div class="scale-cell" data-power="-3">
+          <div class="scale-prefix">Mili</div>
+          <div class="scale-power">$10^{-3}$</div>
+          <div class="scale-value">0.001</div>
+        </div>
+        <div class="scale-cell" data-power="-2">
+          <div class="scale-prefix">Centi</div>
+          <div class="scale-power">$10^{-2}$</div>
+          <div class="scale-value">0.01</div>
+        </div>
+        <div class="scale-cell" data-power="-1">
+          <div class="scale-prefix">Deci</div>
+          <div class="scale-power">$10^{-1}$</div>
+          <div class="scale-value">0.1</div>
+        </div>
+        <div class="scale-cell unit" data-power="0">
+          <div class="scale-prefix">Unidad</div>
+          <div class="scale-power">$10^{0}$</div>
+          <div class="scale-value">1</div>
+        </div>
+        <div class="scale-cell" data-power="1">
+          <div class="scale-prefix">Deca</div>
+          <div class="scale-power">$10^{1}$</div>
+          <div class="scale-value">10</div>
+        </div>
+        <div class="scale-cell" data-power="2">
+          <div class="scale-prefix">Hecto</div>
+          <div class="scale-power">$10^{2}$</div>
+          <div class="scale-value">100</div>
+        </div>
+        <div class="scale-cell" data-power="3">
+          <div class="scale-prefix">Kilo</div>
+          <div class="scale-power">$10^{3}$</div>
+          <div class="scale-value">1000</div>
+        </div>
+      </div>
+      <div class="scale-legend">
+        <span><strong>← Submúltiplos</strong></span>
+        <span><strong>Múltiplos →</strong></span>
+      </div>
+    </div>
+
+    <!-- Converter -->
+    <div class="panel reveal">
+      <div class="panel-header">
+        <h3 class="panel-title">Conversor en vivo</h3>
+        <span class="panel-tag">02.A</span>
+      </div>
+
+      <div class="converter-row">
+        <div class="input-group">
+          <span class="input-label">Cantidad</span>
+          <div class="input-row">
+            <input type="number" id="decValue" class="input-field" value="70" step="any"/>
+            <select id="decFrom" class="select-field" style="max-width: 140px;">
+              <option value="-3">mili-</option>
+              <option value="-2">centi-</option>
+              <option value="-1">deci-</option>
+              <option value="0" selected>unidad</option>
+              <option value="1">deca-</option>
+              <option value="2">hecto-</option>
+              <option value="3">kilo-</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="swap-btn" id="swapBtn" title="Intercambiar unidades" aria-label="Intercambiar unidades">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"/>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+        </button>
+
+        <div class="input-group">
+          <span class="input-label">Convertir a</span>
+          <select id="decTo" class="select-field">
+            <option value="-3">mili-</option>
+            <option value="-2" selected>centi-</option>
+            <option value="-1">deci-</option>
+            <option value="0">unidad</option>
+            <option value="1">deca-</option>
+            <option value="2">hecto-</option>
+            <option value="3">kilo-</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-display">
+        <div class="result-value" id="decResult">7000</div>
+        <div class="result-formula" id="decFormula"></div>
+      </div>
+    </div>
+
+    <!-- Examples -->
+    <div class="reveal">
+      <div class="section-header" style="margin-top: 64px; margin-bottom: 0;">
+        <div class="section-num">§ 02.B / EJERCICIOS RESUELTOS</div>
+        <h3 class="section-title" style="font-size: 2rem;">Ejemplos paso a paso</h3>
+      </div>
+      <div class="examples-grid" id="decimalExamples"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SISTEMA INTERNACIONAL ===== -->
+<section id="si">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">§ 03 / SISTEMA INGLÉS</div>
+      <h2 class="section-title">Factores de <em>conversión</em> al sistema métrico</h2>
+      <p class="section-lead">
+        Las unidades del sistema inglés se relacionan con el sistema métrico mediante factores de conversión específicos. Estos son los más representativos por categoría.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <div class="tabs">
+        <button class="tab active" data-tab="longitud">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h20M5 9v6M9 9v6M13 9v6M17 9v6"/>
+          </svg>
+          Longitud
+        </button>
+        <button class="tab" data-tab="masa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18l-2 14H5L3 6Z"/>
+            <path d="M9 6V4a3 3 0 0 1 6 0v2"/>
+          </svg>
+          Masa
+        </button>
+        <button class="tab" data-tab="volumen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 2h6v4l4 6v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-8l4-6V2Z"/>
+            <path d="M5 14h14"/>
+          </svg>
+          Volumen
+        </button>
+      </div>
+
+      <div class="tab-content active" data-content="longitud">
+        <table class="data-table">
+          <thead>
+            <tr><th>Unidad</th><th>Equivalencia</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="unit-name">Pulgada</span><span class="unit-symbol">in</span></td><td class="unit-eq">$1\;\text{in} = 2.54\;\text{cm}$</td></tr>
+            <tr><td><span class="unit-name">Pie</span><span class="unit-symbol">ft</span></td><td class="unit-eq">$1\;\text{ft} = 12\;\text{in} = 30.48\;\text{cm}$</td></tr>
+            <tr><td><span class="unit-name">Yarda</span><span class="unit-symbol">yd</span></td><td class="unit-eq">$1\;\text{yd} = 3\;\text{ft} = 91.44\;\text{cm}$</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tab-content" data-content="masa">
+        <table class="data-table">
+          <thead>
+            <tr><th>Unidad</th><th>Equivalencia</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="unit-name">Libra</span><span class="unit-symbol">lb</span></td><td class="unit-eq">$1\;\text{lb} = 453.6\;\text{g}$</td></tr>
+            <tr><td><span class="unit-name">Tonelada corta</span><span class="unit-symbol">st</span></td><td class="unit-eq">$1\;\text{st} = 2000\;\text{lb}$</td></tr>
+            <tr><td><span class="unit-name">Tonelada larga</span><span class="unit-symbol">t</span></td><td class="unit-eq">$1\;\text{t} = 2240\;\text{lb}$</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="tab-content" data-content="volumen">
+        <table class="data-table">
+          <thead>
+            <tr><th>Unidad</th><th>Equivalencia</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="unit-name">Pulgada cúbica</span><span class="unit-symbol">in³</span></td><td class="unit-eq">$1\;\text{in}^3 = 16.387064\;\text{cm}^3$</td></tr>
+            <tr><td><span class="unit-name">Pie cúbico</span><span class="unit-symbol">ft³</span></td><td class="unit-eq">$1\;\text{ft}^3 = 1728\;\text{in}^3 = 28.317\;\text{L}$</td></tr>
+            <tr><td><span class="unit-name">Galón</span><span class="unit-symbol">gal</span></td><td class="unit-eq">$1\;\text{gal} = 3.785\;\text{L}$</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SI Calculator -->
+    <div class="panel reveal" style="margin-top: 48px;">
+      <div class="panel-header">
+        <h3 class="panel-title">Calculadora de conversión</h3>
+        <span class="panel-tag">03.A</span>
+      </div>
+
+      <div class="converter-row" style="grid-template-columns: 1fr 1fr;">
+        <div class="input-group">
+          <span class="input-label">Cantidad</span>
+          <input type="number" id="siValue" class="input-field" value="120" step="any"/>
+        </div>
+        <div class="input-group">
+          <span class="input-label">Conversión</span>
+          <select id="siConv" class="select-field">
+            <option value="in_cm">Pulgadas → cm</option>
+            <option value="in_m">Pulgadas → metros</option>
+            <option value="ft_cm">Pies → cm</option>
+            <option value="ft_m">Pies → metros</option>
+            <option value="yd_cm">Yardas → cm</option>
+            <option value="yd_m">Yardas → metros</option>
+            <option value="lb_g">Libras → gramos</option>
+            <option value="lb_kg">Libras → kg</option>
+            <option value="gal_l">Galones → litros</option>
+            <option value="gal_ml">Galones → mililitros</option>
+            <option value="ft3_l">Pies cúbicos → litros</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-display">
+        <div class="result-value" id="siResult">304.8 cm</div>
+        <div class="result-formula" id="siFormula"></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="section-header" style="margin-top: 64px; margin-bottom: 0;">
+        <div class="section-num">§ 03.B / EJERCICIOS RESUELTOS</div>
+        <h3 class="section-title" style="font-size: 2rem;">Conversiones detalladas</h3>
+      </div>
+      <div class="examples-grid" id="siExamples"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEMPERATURA ===== -->
+<section id="temperatura">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-num">§ 04 / TERMODINÁMICA</div>
+      <h2 class="section-title">Conversor de <em>temperatura</em></h2>
+      <p class="section-lead">
+        Las tres escalas de temperatura — Celsius, Fahrenheit y Kelvin — describen el mismo fenómeno físico desde puntos de referencia distintos. Modifica cualquier campo y observa la conversión instantánea.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <div class="temp-grid">
+        <div class="temp-card celsius">
+          <div class="temp-card-bar"></div>
+          <div class="temp-name">Celsius</div>
+          <input type="number" id="celsius" class="temp-input" value="25" step="any"/>
+          <div class="temp-symbol">°C</div>
+        </div>
+        <div class="temp-card fahrenheit">
+          <div class="temp-card-bar"></div>
+          <div class="temp-name">Fahrenheit</div>
+          <input type="number" id="fahrenheit" class="temp-input" value="77" step="any"/>
+          <div class="temp-symbol">°F</div>
+        </div>
+        <div class="temp-card kelvin">
+          <div class="temp-card-bar"></div>
+          <div class="temp-name">Kelvin</div>
+          <input type="number" id="kelvin" class="temp-input" value="298.15" step="any"/>
+          <div class="temp-symbol">K</div>
+        </div>
+      </div>
+
+      <div class="temp-presets">
+        <button class="temp-preset" data-c="0">Punto de fusión · 0°C</button>
+        <button class="temp-preset" data-c="100">Ebullición · 100°C</button>
+        <button class="temp-preset" data-c="37">Cuerpo humano · 37°C</button>
+        <button class="temp-preset" data-c="20">Ambiente · 20°C</button>
+        <button class="temp-preset" data-c="-273.15">Cero absoluto</button>
+      </div>
+
+      <div class="formulas-block">
+        <div class="formulas-block-title">— Fórmulas de conversión</div>
+        <div class="formulas-grid">
+          <div class="formula-card">
+            <span class="formula-label">Celsius a Fahrenheit</span>
+            $$ {}^{\circ}F = ({}^{\circ}C \times 1.8) + 32 $$
+          </div>
+          <div class="formula-card">
+            <span class="formula-label">Fahrenheit a Celsius</span>
+            $$ {}^{\circ}C = \frac{{}^{\circ}F - 32}{1.8} $$
+          </div>
+          <div class="formula-card">
+            <span class="formula-label">Celsius a Kelvin</span>
+            $$ K = {}^{\circ}C + 273.15 $$
+          </div>
+          <div class="formula-card">
+            <span class="formula-label">Kelvin a Celsius</span>
+            $$ {}^{\circ}C = K - 273.15 $$
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="section-header" style="margin-top: 64px; margin-bottom: 0;">
+        <div class="section-num">§ 04.A / EJERCICIOS RESUELTOS</div>
+        <h3 class="section-title" style="font-size: 2rem;">Conversiones de temperatura</h3>
+      </div>
+      <div class="examples-grid" id="tempExamples"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz">
+  <div class="container-narrow">
+    <div class="section-header reveal" style="text-align: center; margin: 0 auto 56px;">
+      <div class="section-num" style="text-align: center;">§ 05 / EVALUACIÓN</div>
+      <h2 class="section-title">Pon a prueba tu <em>comprensión</em></h2>
+      <p class="section-lead" style="margin: 0 auto;">
+        Ocho preguntas sobre todo lo cubierto en el capítulo. Recibirás retroalimentación inmediata después de cada respuesta.
+      </p>
+    </div>
+
+    <div class="quiz-card reveal">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div class="quiz-meta" id="quizMeta">Pregunta 1 de 8</div>
+      <div class="quiz-question" id="quizQuestion">Cargando…</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-footer">
+        <div class="quiz-score">Puntuación · <strong id="quizScore">0</strong> / <span id="quizTotal">8</span></div>
+        <button class="btn btn-primary" id="quizNext" style="display:none;">
+          Siguiente
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-mark">Física — Manual interactivo</p>
+  <p>Una guía visual para aprender los fundamentos de las unidades de medida y temperatura.</p>
+</footer>
+
+<script src="index.js"></script>
+
+</body>
+</html>
